@@ -8,7 +8,8 @@ import { recordEvent, deviceInfo, hostOf as refHost } from '../store.mjs';
 const TIKTOK_ENDPOINT = 'https://business-api.tiktok.com/open_api/v1.3/event/track/';
 const DEFAULT_PIXEL_ID = 'D54MFLJC77U5DJL5074G';
 const MAX_BODY_BYTES = 4096;
-const ALLOWED_HOSTS = ['cubecv.site', 'www.cubecv.site'];
+// altamayuscv.site is the live domain; cubecv.site stays accepted until it is removed from CranL.
+const ALLOWED_HOSTS = ['altamayuscv.site', 'www.altamayuscv.site', 'cubecv.site', 'www.cubecv.site'];
 
 function hostAllowed(host) {
   if (!host) return false;

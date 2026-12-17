@@ -55,6 +55,9 @@ await t('www redirects to apex keeping ttclid', async () => {
   const r = await realFetch(B + '/?ttclid=abc', { headers: { 'X-Forwarded-Host': 'www.cubecv.site' }, redirect: 'manual' });
   assert.equal(r.status, 301);
   assert.equal(r.headers.get('location'), 'https://cubecv.site/?ttclid=abc');
+  const n = await realFetch(B + '/?ttclid=abc', { headers: { 'X-Forwarded-Host': 'www.altamayuscv.site' }, redirect: 'manual' });
+  assert.equal(n.status, 301);
+  assert.equal(n.headers.get('location'), 'https://altamayuscv.site/?ttclid=abc');
 });
 await t('/healthz reports database ok', async () => {
   assert.deepEqual(await (await realFetch(B + '/healthz')).json(), { ok: true, db: true });
@@ -132,6 +135,11 @@ await t('stats aggregate visits, clicks, ads and sources from Postgres', async (
 await t('logout clears the cookie', async () => {
   const r = await post('/api/admin/logout', '');
   assert.match(r.headers.get('set-cookie'), /Max-Age=0/);
+});
+await t('new domain is accepted for visits and Events API', async () => {
+  const N = { Origin: 'https://altamayuscv.site' };
+  assert.equal((await post('/api/track-view', {}, N)).status, 204);
+  assert.equal((await post('/api/tiktok-contact', { event_id: 'contact_new', page_url: 'https://altamayuscv.site/?ttclid=N' }, N)).status, 204);
 });
 
 server.close();

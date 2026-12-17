@@ -59,9 +59,9 @@ const server = http.createServer(async (req, res) => {
     const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost');
     const url = new URL(req.url || '/', `${proto}://${host}`);
 
-    // www.cubecv.site → cubecv.site (keeps path and query, e.g. ttclid)
-    if (url.hostname === 'www.cubecv.site') {
-      res.writeHead(301, { Location: `https://cubecv.site${url.pathname}${url.search}` });
+    // www → apex on the same domain (keeps path and query, e.g. ttclid)
+    if (url.hostname === 'www.altamayuscv.site' || url.hostname === 'www.cubecv.site') {
+      res.writeHead(301, { Location: `https://${url.hostname.slice(4)}${url.pathname}${url.search}` });
       return res.end();
     }
 

@@ -1,7 +1,7 @@
 // Records one page visit for the /admin dashboard. No IP or personal data is stored.
 import { recordEvent, deviceInfo, hostOf } from '../store.mjs';
 
-const ALLOWED = (h) => ['cubecv.site', 'localhost', '127.0.0.1'].includes(h) || h.endsWith('.cranl.net');
+const ALLOWED = (h) => ['altamayuscv.site', 'cubecv.site', 'localhost', '127.0.0.1'].includes(h) || h.endsWith('.cranl.net');
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|headless|lighthouse|preview/i;
 
 export default async (req, context) => {
